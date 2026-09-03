@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGradCpp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+    <filter id="shadowCpp" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2563eb" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Background Card -->
+  <rect width="512" height="512" rx="64" fill="url(#bgGradCpp)" />
+  <rect width="504" height="504" x="4" y="4" rx="60" fill="none" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="4" />
+
+  <!-- Circuit Trace Lines in Background -->
+  <path d="M40,120 L120,120 L160,160 M40,360 L100,360 L140,320 M472,140 L400,140 L370,170 M472,340 L410,340 L370,300" 
+        fill="none" 
+        stroke="#334155" 
+        stroke-width="4" 
+        stroke-dasharray="6 6" />
+  <circle cx="160" cy="160" r="5" fill="#38bdf8" />
+  <circle cx="140" cy="320" r="5" fill="#38bdf8" />
+  <circle cx="370" cy="170" r="5" fill="#c084fc" />
+  <circle cx="370" cy="300" r="5" fill="#c084fc" />
+
+  <!-- Central Hexagonal Tech Shield -->
+  <polygon points="256,70 386,145 386,295 256,370 126,295 126,145" 
+           fill="#1e293b" 
+           stroke="url(#blueGrad)" 
+           stroke-width="6" 
+           filter="url(#shadowCpp)" />
+
+  <!-- Large Stylized "C" Shape -->
+  <path d="M280,145 C230,145 180,180 180,220 C180,260 230,295 280,295 C305,295 325,285 338,275 L318,245 C308,252 295,258 280,258 C250,258 220,240 220,220 C220,200 250,182 280,182 C295,182 308,188 318,195 L338,165 C325,155 305,145 280,145 Z" 
+        fill="url(#blueGrad)" />
+
+  <!-- Dual Plus Signs "++" -->
+  <g transform="translate(325, 180)">
+    <rect x="0" y="8" width="22" height="6" rx="2" fill="url(#goldGrad)" />
+    <rect x="8" y="0" width="6" height="22" rx="2" fill="url(#goldGrad)" />
+  </g>
+  <g transform="translate(352, 180)">
+    <rect x="0" y="8" width="22" height="6" rx="2" fill="url(#goldGrad)" />
+    <rect x="8" y="0" width="6" height="22" rx="2" fill="url(#goldGrad)" />
+  </g>
+
+  <!-- Hash / Sharp Sign "#" for C# -->
+  <g transform="translate(332, 230)">
+    <!-- Vertical Slanted Lines -->
+    <line x1="12" y1="0" x2="6" y2="34" stroke="url(#purpleGrad)" stroke-width="4" stroke-linecap="round" />
+    <line x1="26" y1="0" x2="20" y2="34" stroke="url(#purpleGrad)" stroke-width="4" stroke-linecap="round" />
+    <!-- Horizontal Slanted Lines -->
+    <line x1="0" y1="12" x2="36" y2="9" stroke="url(#purpleGrad)" stroke-width="4" stroke-linecap="round" />
+    <line x1="0" y1="24" x2="36" y2="21" stroke="url(#purpleGrad)" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Bottom Labels -->
+  <text x="256" y="420" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#f8fafc" text-anchor="middle" letter-spacing="2">
+    C++ &amp; C# FOUNDATIONS
+  </text>
+  <text x="256" y="455" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#93c5fd" text-anchor="middle" letter-spacing="4">
+    SYSTEMS &amp; OOP ARCHITECTURE
+  </text>
+</svg>

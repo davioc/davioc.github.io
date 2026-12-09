@@ -1,113 +1,154 @@
 import { Project } from '../types/portfolio';
 
 export const projectsData: Project[] = [
+  // ── Flagship: the 2026 triage-automation services ─────────────────────────
   {
-    id: 'ai-log-analyzer',
-    title: 'AI Log Analyzer',
-    category: 'python',
-    language: 'Python',
-    badgeText: 'High Performance Telemetry',
-    shortDescription: 'High-performance Python log parsing and telemetry utility optimized for fast incident triage and root-cause analysis.',
-    longDescription: 'A specialized Python utility engineered for incident response teams and system observability. It processes high-volume unstructured and structured logs at scale, extracts diagnostic telemetry, identifies anomalous error bursts, and delivers actionable root-cause summaries to drastically reduce MTTR (Mean Time to Resolution).',
-    githubUrl: 'https://github.com/davioc/ai-log-analyzer',
-    technologies: ['Python 3.11+', 'Regex Streaming', 'Telemetry Parsing', 'Incident Triage', 'Performance Profiling'],
-    architectureHighlights: [
-      'Streaming log tokenization with sub-millisecond parsing throughput',
-      'Anomaly clustering and heuristic failure-path classification',
-      'Zero external runtime bloat with modular CLI output'
+    id: 'incident-triage-engine',
+    tier: 'flagship',
+    title: 'Incident Triage Engine',
+    repoLabel: 'davioc/incident-triage-engine',
+    status: 'active',
+    tagline: 'Raw cloud logs in. Severity-graded incident reports out.',
+    summary:
+      'A FastAPI service that parses raw cloud incident logs across five provider formats, grades severity, and attributes root cause through an LLM — with a visible degraded-heuristic fallback so a fabricated alert never passes as model output.',
+    detail:
+      'The engine runs the first pass of a Tier 3 escalation job: isolate the anomaly window, size the prompt against the answering endpoint\u2019s context window, chunk error lines into summary passes so no line goes unreviewed, and name in metadata exactly how many lines reached the model. When the model is unreachable the run degrades instead of failing — the report is labeled degraded, escalation is suppressed, and the banner leads with an actionable cause. Delivery is an HTMX dashboard with live triage jobs, bounded postmortem retention, and a webhook ledger with signature, size, and duplicate-suppression policies.',
+    githubUrl: 'https://github.com/davioc/incident-triage-engine',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'HTMX', 'Docker', 'LLM (Ollama / OpenAI)'],
+    highlights: [
+      'Context budget sized against the live model endpoint; degraded runs labeled, never invented',
+      'HMAC-signed GitHub and Linear webhooks verified end to end, deduped by delivery id',
+      'Delivery ledger records every decision with signature, size, and suppression policy',
+      'CI-gated on every push: lint, format, and the offline suite across Python 3.11–3.14'
     ],
-    image: './images/python-logo.jpg',
-    featured: true
+    metrics: [
+      { label: 'coverage', value: '94%' },
+      { label: 'providers', value: '5 log formats' },
+      { label: 'model modes', value: 'mock · ollama · openai' }
+    ]
   },
   {
-    id: 'appointment-creator',
-    title: 'Appointment Creator & Scheduler',
-    category: 'java',
-    language: 'Java / JavaFX',
-    badgeText: 'DAO & MVC Architecture',
-    shortDescription: 'Enterprise desktop appointment scheduling application built with JavaFX demonstrating DAO pattern and Model-View-Controller design.',
-    longDescription: 'A comprehensive appointment management and scheduling desktop system built with JavaFX. Demonstrates strict separation of concerns utilizing the Data Access Object (DAO) pattern to interface with persistent database records, alongside a robust Model-View-Controller (MVC) architecture handling dynamic calendar views, collision avoidance, and customer appointment workflows.',
-    githubUrl: 'https://github.com/davioc/appointment-creator',
-    technologies: ['Java', 'JavaFX', 'DAO Pattern', 'MVC Architecture', 'MySQL / JDBC', 'Timezone Synchronization'],
-    architectureHighlights: [
-      'Decoupled DAO layer isolating persistence mechanisms from business logic',
-      'Strict MVC component organization for testability and UI decoupling',
-      'Business rule enforcement: overlap detection and operational window validation'
-    ],
-    image: './images/java-logo.jpg',
-    featured: true
+    id: 'ticket-triage-agent',
+    tier: 'flagship',
+    title: 'Ticket Triage Agent',
+    repoLabel: 'davioc/ticket-triage-agent',
+    status: 'active',
+    tagline: 'The loop closer: tickets become proposed fixes.',
+    summary:
+      'A background agent that consumes issue webhooks from GitHub and Linear, classifies severity and actionability, checks whether the report touches code it owns, and proposes the fix as a draft pull request.',
+    detail:
+      'The companion service implements the same webhook contract as the engine independently: HMAC signature over exact payload bytes, a shared secret per source, and dedup by delivery id — unsigned or replayed events are refused and logged, not silently dropped. Each ingested issue goes through classification before anything downstream runs, so noise never reaches a pull request. When the issue maps to owned code, the agent drafts a fix and opens it as a draft PR with a revert path behind POST /api/v1/fix-pr. A human still merges; the agent only ever proposes.',
+    githubUrl: 'https://github.com/davioc/ticket-triage-agent',
+    stack: ['Python', 'FastAPI', 'GitHub API', 'Linear webhooks', 'Docker'],
+    highlights: [
+      'Same webhook contract as the engine, implemented independently',
+      'Classification gate: severity, affected component, and actionability before any fix work',
+      'Draft fix and revert PRs — proposal-only, human merge is the last step',
+      'Structured JSON log line per request; health and readiness endpoints'
+    ]
   },
   {
-    id: 'fitness-trainer-app',
-    title: 'Fitness Trainer Mobile App',
-    category: 'java',
-    language: 'Java / Android',
-    badgeText: 'Android Architecture',
-    shortDescription: 'Native Android application built with Java implementing DAO data persistence and View-Model-Controller architectural patterns.',
-    longDescription: 'Native Android application designed to track fitness progress, workout schedules, and exercises. Built using Java for the Android SDK, emphasizing robust data persistence through the DAO pattern and clean View-Model separation for lifecycle-aware state handling.',
-    githubUrl: 'https://github.com/davioc/fitness-trainer-app',
-    technologies: ['Java', 'Android SDK', 'DAO Pattern', 'SQLite / Room', 'MVVM / MVC', 'Material UI'],
-    architectureHighlights: [
-      'Lifecycle-aware UI components paired with persistent local storage',
-      'DAO abstraction enabling clean offline-first CRUD operations',
-      'Optimized touch interactions and responsive layout across varied screen densities'
-    ],
-    image: './images/android-logo.svg',
-    featured: true
-  },
-  {
-    id: 'side-scroller-game',
-    title: '2D Side-Scroller Arcade Game',
-    category: 'python',
-    language: 'Python / Pygame',
-    badgeText: 'Game Physics & Loop',
-    shortDescription: '2D Arcade side-scroller game engineered with Python and Pygame featuring custom physics, collision detection, and sprite loops.',
-    longDescription: 'An interactive 2D side-scrolling platformer developed using Python and Pygame. Features deterministic game loop architecture, sprite sheet animation management, coordinate-based bounding-box collision detection, and customizable velocity/gravity physics curves.',
-    githubUrl: 'https://github.com/davioc/side-scroller-game',
-    technologies: ['Python', 'Pygame', 'Game Loop Architecture', '2D Collision Physics', 'Sprite Animations'],
-    architectureHighlights: [
-      'Deterministic 60 FPS update-render tick loop with variable dt handling',
-      'AABB (Axis-Aligned Bounding Box) collision resolution algorithms',
-      'State machine pattern governing player animations and level progression'
-    ],
-    image: './images/game-controller.svg',
-    featured: false
+    id: 'after-action-rca',
+    tier: 'flagship',
+    title: 'After-Action RCA Agent',
+    repoLabel: 'davioc/after-action-rca',
+    status: 'developing',
+    tagline: 'A retrieval-augmented memory for past incidents.',
+    summary:
+      'A C# / .NET 8 minimal-API service that ingests past postmortems, runbooks, and incident notes, embeds them, and answers incident questions with grounded, cited answers.',
+    detail:
+      'Root-cause work is only as good as the organization\u2019s memory of past incidents. This agent builds that memory: documents are chunked and embedded into a searchable index, and questions are answered with citations back to the source postmortem or runbook — grounded retrieval instead of model guesswork. Built on the Microsoft stack (Azure, .NET 8) as the C# counterpart to the Python triage services.',
+    githubUrl: 'https://github.com/davioc/after-action-rca',
+    stack: ['C#', '.NET 8', 'Minimal API', 'RAG', 'Azure', 'Embeddings'],
+    highlights: [
+      'Ingests postmortems, runbooks, and incident notes into an embedded index',
+      'Answers cite their sources — grounded retrieval, not model recall',
+      'The Microsoft-stack counterpart to the Python triage pair'
+    ]
   },
   {
     id: 'developer-portfolio',
-    title: 'Developer Portfolio Platform',
-    category: 'web',
-    language: 'TypeScript / React',
-    badgeText: 'Modern Web 2026',
-    shortDescription: 'Modern, high-performance developer portfolio website built with Vite, React, TypeScript, and Tailwind CSS.',
-    longDescription: 'Refactored from legacy static HTML/CSS into a modular, production-grade Single Page Application. Features dark/light theme switching, responsive glassmorphic cards, type-safe project catalogs, interactive filters, and an automated GitHub Actions deployment pipeline targeting GitHub Pages.',
+    tier: 'flagship',
+    title: 'This Portfolio',
+    repoLabel: 'davioc/davioc.github.io',
+    status: 'shipped',
+    tagline: 'The site you\u2019re reading.',
+    summary:
+      'A portfolio built with Vite, React, TypeScript, and Tailwind CSS — typed data layer, accessible components, and automated GitHub Pages deployment.',
+    detail:
+      'Every section on the site is driven by typed data files rather than hand-edited markup, the status chips reflect each project\u2019s real state, and the whole site deploys through GitHub Actions on push to main.',
     githubUrl: 'https://github.com/davioc/davioc.github.io',
     liveDemoUrl: 'https://davioc.github.io/',
-    technologies: ['Vite', 'React 18', 'TypeScript', 'Tailwind CSS', 'Lucide Icons', 'GitHub Actions'],
-    architectureHighlights: [
-      'Single-command static export (tsc && vite build) with zero runtime overhead',
-      'Fully accessible UI with keyboard navigation and dark/light system sync',
-      'Interactive filter engine and animated modal details'
-    ],
-    image: './images/seattle-hero4.jpg',
-    featured: true
+    stack: ['Vite', 'React 18', 'TypeScript', 'Tailwind CSS', 'GitHub Actions'],
+    highlights: [
+      'Typed data layer: projects, experience, and skills are data, not markup',
+      'Dark-first design with reduced-motion support and keyboard navigation',
+      'Automated deploy pipeline to GitHub Pages'
+    ]
+  },
+
+  // ── Foundations: the earlier engineering range ────────────────────────────
+  {
+    id: 'birch-platform',
+    tier: 'foundation',
+    title: 'Birch — Unity & Web Frontend',
+    repoLabel: 'davioc/birch-frontend',
+    status: 'developing',
+    tagline: 'A Unity game platform with a web frontend — side project, currently on hold.',
+    summary:
+      'A two-person collaboration pairing a Unity game build with a React/Vite web frontend: I authored the game design specs and the modular frontend components, with repos managed through GitHub and Git LFS. In progress, but not the current focus.',
+    detail:
+      'A collaboration platform pairing a Unity game build with a web frontend: DESIGN.md specs, modular React components for web interactions, and large-asset handling via Git LFS.',
+    githubUrl: 'https://github.com/davioc/birch-frontend',
+    stack: ['React', 'Vite', 'JavaScript', 'C#', 'Git LFS'],
+    highlights: ['Authored game design specs (DESIGN.md)', 'Modular frontend components for web interactions']
   },
   {
-    id: 'csharp-cpp-foundations',
-    title: 'C# & C++ Systems Foundations',
-    category: 'csharp-cpp',
-    language: 'C# / C++',
-    badgeText: 'Object-Oriented & Systems',
-    shortDescription: 'Software engineering foundations covering memory management, pointer arithmetic, OOP design patterns, and CLI tooling in C# and C++.',
-    longDescription: 'Core software engineering implementations demonstrating low-level systems programming and object-oriented foundations. Emphasizes memory safety, RAII (Resource Acquisition Is Initialization), algorithmic complexity, pointer mechanics in C++, and modern C# .NET language idioms.',
-    githubUrl: 'https://github.com/davioc?tab=repositories',
-    technologies: ['C++', 'C#', '.NET', 'Memory Management', 'Pointers & References', 'Data Structures', 'Algorithms'],
-    architectureHighlights: [
-      'Low-overhead memory allocation and pointer data structure traversal',
-      'Inheritance, polymorphism, and interface-driven design patterns',
-      'Cross-language foundations bridge between managed and unmanaged runtimes'
-    ],
-    image: './images/cplusplus-logo.svg',
-    featured: false
+    id: 'appointment-creator',
+    tier: 'foundation',
+    title: 'Appointment Scheduler',
+    repoLabel: 'davioc/appointment-creator',
+    status: 'shipped',
+    tagline: 'JavaFX desktop scheduling with DAO + MVC — shipped as a school project.',
+    summary:
+      'An enterprise-style desktop appointment scheduler, completed and shipped as a coursework project: a DAO layer for persistence and MVC for dynamic calendar views, overlap detection, and timezone handling.',
+    detail:
+      'JavaFX application with a decoupled DAO persistence layer, MVC component organization for testability, and business-rule enforcement for overlap detection and operational windows.',
+    githubUrl: 'https://github.com/davioc/appointment-creator',
+    stack: ['Java', 'JavaFX', 'DAO', 'MVC', 'MySQL / JDBC'],
+    highlights: ['Decoupled DAO persistence layer', 'Overlap detection and window validation rules']
+  },
+  {
+    id: 'fitness-trainer-app',
+    tier: 'foundation',
+    title: 'Fitness Trainer App',
+    repoLabel: 'davioc/fitness-trainer-app',
+    status: 'shipped',
+    tagline: 'Native Android app with offline-first persistence — shipped as a school project.',
+    summary:
+      'A native Android application for tracking workouts and progress, completed and shipped as a coursework project: Java on the Android SDK with DAO persistence and lifecycle-aware View-Model separation.',
+    detail:
+      'Offline-first CRUD through a DAO abstraction over Room/SQLite, lifecycle-aware UI components, and responsive layouts across screen densities.',
+    githubUrl: 'https://github.com/davioc/fitness-trainer-app',
+    stack: ['Java', 'Android SDK', 'Room / SQLite', 'MVVM'],
+    highlights: ['DAO abstraction for offline-first CRUD', 'Lifecycle-aware UI components']
+  },
+  {
+    id: 'side-scroller-game',
+    tier: 'foundation',
+    title: '2D Side-Scroller',
+    repoLabel: 'davioc/side-scroller-game',
+    status: 'prototype',
+    tagline: 'Pygame platformer — an unfinished prototype that led into Birch.',
+    summary:
+      'An incomplete 2D side-scroller built with Python and Pygame while learning game-loop and collision fundamentals: deterministic tick loop, AABB collision resolution, and animation state machines. Never shipped — the work led into the Birch collaboration.',
+    detail:
+      'A 60 FPS update-render tick loop with variable dt handling, bounding-box collision resolution, and a state machine governing player animation and level progression.',
+    githubUrl: 'https://github.com/davioc/side-scroller-game',
+    stack: ['Python', 'Pygame'],
+    highlights: ['Deterministic tick loop with variable dt', 'AABB collision resolution']
   }
 ];
+
+export const flagshipProjects = projectsData.filter((p) => p.tier === 'flagship');
+export const foundationProjects = projectsData.filter((p) => p.tier === 'foundation');

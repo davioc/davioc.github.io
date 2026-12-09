@@ -1,3 +1,6 @@
+# Personal working notes (journal, scoreboard) — never commit
+.strata/
+
 # Logs
 logs
 *.log

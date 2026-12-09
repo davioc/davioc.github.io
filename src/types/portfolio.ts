@@ -1,39 +1,49 @@
-export type ProjectCategory = 'all' | 'python' | 'java' | 'csharp-cpp' | 'web';
-
 export interface Project {
   id: string;
+  tier: 'flagship' | 'foundation';
   title: string;
-  category: 'python' | 'java' | 'csharp-cpp' | 'web';
-  language: string;
-  badgeText: string;
-  shortDescription: string;
-  longDescription: string;
+  repoLabel: string;
+  status: 'active' | 'shipped' | 'developing' | 'prototype';
+  tagline: string;
+  summary: string;
+  detail: string;
   githubUrl: string;
   liveDemoUrl?: string;
-  technologies: string[];
-  architectureHighlights: string[];
-  image: string;
-  featured?: boolean;
+  stack: string[];
+  highlights: string[];
+  metrics?: { label: string; value: string }[];
+}
+
+export interface ExperienceEntry {
+  id: string;
+  role: string;
+  org: string;
+  context: string;
+  period: string;
+  location: string;
+  bullets: string[];
+}
+
+export interface Certification {
+  name: string;
+  status: 'earned' | 'planned';
+  note?: string;
 }
 
 export interface SkillItem {
   name: string;
-  level?: string;
-  details?: string;
+  details: string;
 }
 
 export interface SkillCategory {
-  category: string;
+  id: string;
+  label: string;
   description: string;
   skills: SkillItem[];
 }
 
-export interface ProcessStep {
-  number: number;
+export interface Principle {
+  index: string;
   title: string;
-  subtitle: string;
-  details: string[];
-  color: string;
-  badgeBg: string;
-  borderAccent: string;
+  body: string;
 }

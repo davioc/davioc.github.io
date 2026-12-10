@@ -21,7 +21,7 @@ export const App: React.FC = () => {
       <main className="flex-grow">
         <Hero />
 
-        {/* Flagship work — bento: first card spans two columns on large screens */}
+        {/* Flagship work, bento: first card spans two columns on large screens */}
         <section id="projects" className="py-16 md:py-24 border-t border-zinc-900">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-12 space-y-3">
@@ -31,7 +31,7 @@ export const App: React.FC = () => {
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
                 Two AI services that automate the first pass of incident work are in
-                active development, a third is taking shape — plus the site you're
+                active development, a third is taking shape, plus the site you're
                 reading. Every claim below is inspectable in the source.
               </p>
             </div>
@@ -58,7 +58,7 @@ export const App: React.FC = () => {
                 Where the range comes from
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-                Earlier engineering work across desktop, mobile, and game systems — the
+                Earlier engineering work across desktop, mobile, and game systems: the
                 foundations the flagship services stand on.
               </p>
             </div>

@@ -4,7 +4,7 @@ export const principlesData: Principle[] = [
   {
     index: '01',
     title: 'Degrade, never fabricate',
-    body: 'When the model is unreachable, a run is labeled degraded and falls back to named heuristics. A fabricated alert never passes as model output — the banner leads with a cause a person can act on.'
+    body: 'When the model is unreachable, a run is labeled degraded and falls back to named heuristics. A fabricated alert never passes as model output. The banner leads with a cause a person can act on.'
   },
   {
     index: '02',
@@ -19,7 +19,7 @@ export const principlesData: Principle[] = [
   {
     index: '04',
     title: 'Agents propose, humans merge',
-    body: 'Fix pull requests open as drafts with a revert path. Automation earns trust by never being the last step — the merge decision stays human.'
+    body: 'Fix pull requests open as drafts with a revert path. Automation earns trust by never being the last step. The merge decision stays human.'
   },
   {
     index: '05',

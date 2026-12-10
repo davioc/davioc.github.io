@@ -12,7 +12,7 @@ export const PrinciplesSection: React.FC = () => {
             How the work stays honest
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Five rules carried over from a decade of escalation work — each one maps to a
+            Five rules carried over from a decade of escalation work: each one maps to a
             mechanism in the repositories above, so you can check the claim yourself.
           </p>
         </div>
@@ -33,7 +33,7 @@ export const PrinciplesSection: React.FC = () => {
             <div className="space-y-2">
               <h3 className="text-base font-bold text-zinc-100">Want the long version?</h3>
               <p className="text-sm text-zinc-400 leading-relaxed">
-                Each principle maps to a mechanism in the repos above — the ledger, the
+                Each principle maps to a mechanism in the repos above: the ledger, the
                 degraded-run labels, the draft-PR gates are all inspectable in the source.
               </p>
             </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Linkedin, MapPin } from 'lucide-react';
 
-/** Static mock of a triage run — the console motif that ties the site to the work. */
+/** Static mock of a triage run: the console motif that ties the site to the work. */
 const consoleLines: { prompt?: boolean; text: string; tone?: 'dim' | 'ok' | 'warn' | 'accent' }[] = [
   { prompt: true, text: 'triage analyze incident-4851.log' },
   { text: 'parsed 1,284 lines · cloudwatch format', tone: 'dim' },
@@ -14,7 +14,7 @@ const consoleLines: { prompt?: boolean; text: string; tone?: 'dim' | 'ok' | 'war
 export const Hero: React.FC = () => {
   return (
     <section id="top" className="relative overflow-hidden console-grid">
-      {/* Soft signal glow — the only decoration, kept faint */}
+      {/* Soft signal glow: the only decoration, kept faint */}
       <div
         className="absolute -top-40 right-0 w-[36rem] h-[36rem] rounded-full bg-signal-500/10 blur-3xl pointer-events-none"
         aria-hidden="true"
@@ -43,12 +43,12 @@ export const Hero: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed">
-              I'm <strong className="text-zinc-100 font-semibold">David O'Camb</strong> — a
+              I'm <strong className="text-zinc-100 font-semibold">David O'Camb</strong>, a
               software engineer with a B.S. in Software Development and a decade of
-              enterprise incident work. I build LLM-assisted triage pipelines in
+              escalated customer support on a global gaming platform. I build LLM-assisted triage pipelines in
               Python and FastAPI: log analysis that grades severity and attributes
               root cause, ticket agents that propose fixes as draft PRs, and RAG
-              knowledge services — all containerized, CI-gated, and honest about
+              knowledge services, all containerized, CI-gated, and honest about
               when they degrade.
             </p>
 

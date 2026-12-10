@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
               </span>
             </div>
             <p className="text-sm text-zinc-500 leading-relaxed max-w-sm">
-              David O'Camb — triage automation and software engineering. LLM-assisted
+              David O'Camb: triage automation and software engineering. LLM-assisted
               incident pipelines, ticket agents, and knowledge services, built the way
               production software should be.
             </p>

@@ -13,7 +13,7 @@ export const ExperienceSection: React.FC = () => {
             Experience & credentials
           </h2>
           <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            A decade of enterprise escalation work — and the formal training behind it.
+            A decade of Tier 3 escalation work, plus the formal training behind it.
           </p>
         </div>
 

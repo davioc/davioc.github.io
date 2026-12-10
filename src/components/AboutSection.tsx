@@ -2,7 +2,7 @@ import React from 'react';
 import { Github, Linkedin, MapPin, ExternalLink } from 'lucide-react';
 
 const stats = [
-  { value: '10 yrs', label: 'enterprise escalation' },
+  { value: '10 yrs', label: 'Tier 3 escalations' },
   { value: '3', label: 'AI services built' },
   { value: '94%', label: 'engine test coverage' },
 ];
@@ -21,16 +21,16 @@ export const AboutSection: React.FC = () => {
 
             <div className="space-y-4 text-zinc-400 text-base leading-relaxed">
               <p>
-                For ten years I've worked Tier 3 technical escalations for enterprise
-                customers — reading production logs and traces under SLA pressure,
+                For ten years I've worked Tier 3 escalations on a global PC gaming
+                platform, reading customer logs and production traces under SLA pressure,
                 isolating runtime defects, and writing the bug packages and postmortems
                 that engineering acts on. It's work that teaches you where software
                 actually fails, and what the first pass of diagnosis really costs.
               </p>
               <p>
                 Now I build software that does part of that first pass. My triage
-                services take the inputs I've handled for a decade — raw logs, issue
-                webhooks, institutional memory — and turn them into severity-graded
+                services take the inputs I've handled for a decade, from raw logs and
+                issue webhooks to institutional memory, and turn them into severity-graded
                 reports, proposed fixes, and cited answers. The same discipline
                 carries over: offline test suites, CI gates on every push, conventional
                 commits, and the rule that degraded runs are labeled, never fabricated.
@@ -52,7 +52,7 @@ export const AboutSection: React.FC = () => {
               ))}
             </div>
 
-            {/* CTAs — LinkedIn only, by design */}
+            {/* CTAs: LinkedIn only, by design */}
             <div className="flex flex-wrap items-center gap-3 pt-4">
               <a
                 href="https://www.linkedin.com/in/david-ocamb"

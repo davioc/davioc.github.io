@@ -10,9 +10,9 @@ export const projectsData: Project[] = [
     status: 'active',
     tagline: 'Raw cloud logs in. Severity-graded incident reports out.',
     summary:
-      'A FastAPI service that parses raw cloud incident logs across five provider formats, grades severity, and attributes root cause through an LLM — with a visible degraded-heuristic fallback so a fabricated alert never passes as model output.',
+      'A FastAPI service that parses raw cloud incident logs across five provider formats, grades severity, and attributes root cause through an LLM, with a visible degraded-heuristic fallback so a fabricated alert never passes as model output.',
     detail:
-      'The engine runs the first pass of a Tier 3 escalation job: isolate the anomaly window, size the prompt against the answering endpoint\u2019s context window, chunk error lines into summary passes so no line goes unreviewed, and name in metadata exactly how many lines reached the model. When the model is unreachable the run degrades instead of failing — the report is labeled degraded, escalation is suppressed, and the banner leads with an actionable cause. Delivery is an HTMX dashboard with live triage jobs, bounded postmortem retention, and a webhook ledger with signature, size, and duplicate-suppression policies.',
+      'The engine runs the first pass of a Tier 3 escalation job: isolate the anomaly window, size the prompt against the answering endpoint\u2019s context window, chunk error lines into summary passes so no line goes unreviewed, and name in metadata exactly how many lines reached the model. When the model is unreachable the run degrades instead of failing: the report is labeled degraded, escalation is suppressed, and the banner leads with an actionable cause. Delivery is an HTMX dashboard with live triage jobs, bounded postmortem retention, and a webhook ledger with signature, size, and duplicate-suppression policies.',
     githubUrl: 'https://github.com/davioc/incident-triage-engine',
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'HTMX', 'Docker', 'LLM (Ollama / OpenAI)'],
     highlights: [
@@ -37,13 +37,13 @@ export const projectsData: Project[] = [
     summary:
       'A background agent that consumes issue webhooks from GitHub and Linear, classifies severity and actionability, checks whether the report touches code it owns, and proposes the fix as a draft pull request.',
     detail:
-      'The companion service implements the same webhook contract as the engine independently: HMAC signature over exact payload bytes, a shared secret per source, and dedup by delivery id — unsigned or replayed events are refused and logged, not silently dropped. Each ingested issue goes through classification before anything downstream runs, so noise never reaches a pull request. When the issue maps to owned code, the agent drafts a fix and opens it as a draft PR with a revert path behind POST /api/v1/fix-pr. A human still merges; the agent only ever proposes.',
+      'The companion service implements the same webhook contract as the engine independently: HMAC signature over exact payload bytes, a shared secret per source, and dedup by delivery id. Unsigned or replayed events are refused and logged, not silently dropped. Each ingested issue goes through classification before anything downstream runs, so noise never reaches a pull request. When the issue maps to owned code, the agent drafts a fix and opens it as a draft PR with a revert path behind POST /api/v1/fix-pr. A human still merges; the agent only ever proposes.',
     githubUrl: 'https://github.com/davioc/ticket-triage-agent',
     stack: ['Python', 'FastAPI', 'GitHub API', 'Linear webhooks', 'Docker'],
     highlights: [
       'Same webhook contract as the engine, implemented independently',
       'Classification gate: severity, affected component, and actionability before any fix work',
-      'Draft fix and revert PRs — proposal-only, human merge is the last step',
+      'Draft fix and revert PRs: proposal-only, human merge is the last step',
       'Structured JSON log line per request; health and readiness endpoints'
     ]
   },
@@ -57,12 +57,12 @@ export const projectsData: Project[] = [
     summary:
       'A C# / .NET 8 minimal-API service that ingests past postmortems, runbooks, and incident notes, embeds them, and answers incident questions with grounded, cited answers.',
     detail:
-      'Root-cause work is only as good as the organization\u2019s memory of past incidents. This agent builds that memory: documents are chunked and embedded into a searchable index, and questions are answered with citations back to the source postmortem or runbook — grounded retrieval instead of model guesswork. Built on the Microsoft stack (Azure, .NET 8) as the C# counterpart to the Python triage services.',
+      'Root-cause work is only as good as the organization\u2019s memory of past incidents. This agent builds that memory: documents are chunked and embedded into a searchable index, and questions are answered with citations back to the source postmortem or runbook: grounded retrieval instead of model guesswork. Built on the Microsoft stack (Azure, .NET 8) as the C# counterpart to the Python triage services.',
     githubUrl: 'https://github.com/davioc/after-action-rca',
     stack: ['C#', '.NET 8', 'Minimal API', 'RAG', 'Azure', 'Embeddings'],
     highlights: [
       'Ingests postmortems, runbooks, and incident notes into an embedded index',
-      'Answers cite their sources — grounded retrieval, not model recall',
+      'Answers cite their sources: grounded retrieval, not model recall',
       'The Microsoft-stack counterpart to the Python triage pair'
     ]
   },
@@ -74,7 +74,7 @@ export const projectsData: Project[] = [
     status: 'shipped',
     tagline: 'The site you\u2019re reading.',
     summary:
-      'A portfolio built with Vite, React, TypeScript, and Tailwind CSS — typed data layer, accessible components, and automated GitHub Pages deployment.',
+      'A portfolio built with Vite, React, TypeScript, and Tailwind CSS, with a typed data layer, accessible components, and automated GitHub Pages deployment.',
     detail:
       'Every section on the site is driven by typed data files rather than hand-edited markup, the status chips reflect each project\u2019s real state, and the whole site deploys through GitHub Actions on push to main.',
     githubUrl: 'https://github.com/davioc/davioc.github.io',
@@ -91,10 +91,10 @@ export const projectsData: Project[] = [
   {
     id: 'birch-platform',
     tier: 'foundation',
-    title: 'Birch — Unity & Web Frontend',
+    title: 'Birch: Unity & Web Frontend',
     repoLabel: 'davioc/birch-frontend',
     status: 'developing',
-    tagline: 'A Unity game platform with a web frontend — side project, currently on hold.',
+    tagline: 'A Unity game platform with a web frontend. Side project, currently on hold.',
     summary:
       'A two-person collaboration pairing a Unity game build with a React/Vite web frontend: I authored the game design specs and the modular frontend components, with repos managed through GitHub and Git LFS. In progress, but not the current focus.',
     detail:
@@ -109,9 +109,9 @@ export const projectsData: Project[] = [
     title: 'Appointment Scheduler',
     repoLabel: 'davioc/appointment-creator',
     status: 'shipped',
-    tagline: 'JavaFX desktop scheduling with DAO + MVC — shipped as a school project.',
+    tagline: 'JavaFX desktop scheduling with DAO + MVC, shipped as a school project.',
     summary:
-      'An enterprise-style desktop appointment scheduler, completed and shipped as a coursework project: a DAO layer for persistence and MVC for dynamic calendar views, overlap detection, and timezone handling.',
+      'A desktop appointment scheduler, completed and shipped as a coursework project: a DAO layer for persistence and MVC for dynamic calendar views, overlap detection, and timezone handling.',
     detail:
       'JavaFX application with a decoupled DAO persistence layer, MVC component organization for testability, and business-rule enforcement for overlap detection and operational windows.',
     githubUrl: 'https://github.com/davioc/appointment-creator',
@@ -124,7 +124,7 @@ export const projectsData: Project[] = [
     title: 'Fitness Trainer App',
     repoLabel: 'davioc/fitness-trainer-app',
     status: 'shipped',
-    tagline: 'Native Android app with offline-first persistence — shipped as a school project.',
+    tagline: 'Native Android app with offline-first persistence, shipped as a school project.',
     summary:
       'A native Android application for tracking workouts and progress, completed and shipped as a coursework project: Java on the Android SDK with DAO persistence and lifecycle-aware View-Model separation.',
     detail:
@@ -139,9 +139,9 @@ export const projectsData: Project[] = [
     title: '2D Side-Scroller',
     repoLabel: 'davioc/side-scroller-game',
     status: 'prototype',
-    tagline: 'Pygame platformer — an unfinished prototype that led into Birch.',
+    tagline: 'Pygame platformer: an unfinished prototype that led into Birch.',
     summary:
-      'An incomplete 2D side-scroller built with Python and Pygame while learning game-loop and collision fundamentals: deterministic tick loop, AABB collision resolution, and animation state machines. Never shipped — the work led into the Birch collaboration.',
+      'An incomplete 2D side-scroller built with Python and Pygame while learning game-loop and collision fundamentals: deterministic tick loop, AABB collision resolution, and animation state machines. Never shipped; the work led into the Birch collaboration.',
     detail:
       'A 60 FPS update-render tick loop with variable dt handling, bounding-box collision resolution, and a state machine governing player animation and level progression.',
     githubUrl: 'https://github.com/davioc/side-scroller-game',

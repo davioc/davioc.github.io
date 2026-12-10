@@ -9,7 +9,7 @@ export const experienceData: ExperienceEntry[] = [
     period: '2016 – Present',
     location: 'Bellevue, WA',
     bullets: [
-      'Spearhead Tier 3 technical diagnostics and root-cause analysis for enterprise customer escalations under strict SLAs.',
+      'Serve as the Tier 3 escalation point for unresolved customer tickets, reviewing user logs, diagnosing root causes, and delivering troubleshooting guidance under strict SLAs.',
       'Analyze production log telemetry and system traces to isolate runtime defects across software applications.',
       'Synthesize developer bug packages: reproduction flows, log snippets, and environment configurations.',
       'Partner with engineering teams to validate bug patches, execute regression checks, and author KB workflows.'
@@ -30,7 +30,7 @@ export const experienceData: ExperienceEntry[] = [
   },
   {
     id: 'microsoft',
-    role: 'QA / Backup Team Lead — Xbox UI',
+    role: 'QA / Backup Team Lead, Xbox UI',
     org: 'Microsoft',
     context: 'Via vendor',
     period: '2015',
@@ -44,7 +44,7 @@ export const experienceData: ExperienceEntry[] = [
 ];
 
 export const certificationsData: Certification[] = [
-  { name: 'Azure Administrator Associate (AZ-104)', status: 'planned', note: 'on the backlog — planned for 2027' },
+  { name: 'Azure Administrator Associate (AZ-104)', status: 'planned', note: 'on the backlog, planned for 2027' },
   { name: 'B.S. Software Development', status: 'earned', note: '2022' },
   { name: 'ITIL 4 Foundation', status: 'earned' },
   { name: 'CompTIA Project+', status: 'earned' },

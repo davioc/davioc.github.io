@@ -100,16 +100,20 @@ export const projectsData: Project[] = [
     id: 'birch-platform',
     tier: 'foundation',
     title: 'Birch: Unity & Web Frontend',
-    repoLabel: 'davioc/birch-frontend',
+    repoLabel: 'Seetree/birch-game',
     status: 'developing',
-    tagline: 'A Unity game platform with a web frontend. Side project, currently on hold.',
+    tagline: 'A Unity game platform with a web frontend, built in the Seetree org I created.',
     summary:
-      'A two-person collaboration pairing a Unity game build with a React/Vite web frontend: I authored the game design specs and the modular frontend components, with repos managed through GitHub and Git LFS. In progress, but not the current focus.',
+      'A two-person collaboration pairing a Unity game build with a React/Vite web frontend: I authored the game design spec and the modular frontend components. The org repo carries the spec, QA notes, roadmap, and changelog, with large assets handled through Git LFS.',
     detail:
-      'A collaboration platform pairing a Unity game build with a web frontend: DESIGN.md specs, modular React components for web interactions, and large-asset handling via Git LFS.',
-    githubUrl: 'https://github.com/davioc/birch-frontend',
+      'A collaboration platform pairing a Unity game build with a web frontend: DESIGN.md specs and QA docs maintained in the org repo, modular React components for web interactions, and large-asset handling via Git LFS. Built with one other contributor in the Seetree org I created.',
+    githubUrl: 'https://github.com/Seetree/birch-game',
     stack: ['React', 'Vite', 'JavaScript', 'C#', 'Git LFS'],
-    highlights: ['Authored game design specs (DESIGN.md)', 'Modular frontend components for web interactions']
+    highlights: [
+      'Authored game design specs (DESIGN.md)',
+      'QA notes, roadmap, and changelog maintained alongside the build',
+      'Modular frontend components for web interactions'
+    ]
   },
   {
     id: 'appointment-creator',

@@ -14,6 +14,7 @@ export const projectsData: Project[] = [
     detail:
       'The engine runs the first pass of a Tier 3 escalation job: isolate the anomaly window, size the prompt against the answering endpoint\u2019s context window, chunk error lines into summary passes so no line goes unreviewed, and name in metadata exactly how many lines reached the model. When the model is unreachable the run degrades instead of failing: the report is labeled degraded, escalation is suppressed, and the banner leads with an actionable cause. Delivery is an HTMX dashboard with live triage jobs, bounded postmortem retention, and a webhook ledger with signature, size, and duplicate-suppression policies.',
     githubUrl: 'https://github.com/davioc/incident-triage-engine',
+    liveDemoUrl: 'https://incident-triage-engine-cb9m.onrender.com',
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'HTMX', 'Docker', 'LLM (Ollama / OpenAI)'],
     highlights: [
       'Context budget sized against the live model endpoint; degraded runs labeled, never invented',

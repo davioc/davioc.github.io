@@ -20,7 +20,8 @@ export const projectsData: Project[] = [
       'Context budget sized against the live model endpoint; degraded runs labeled, never invented',
       'HMAC-signed GitHub and Linear webhooks verified end to end, deduped by delivery id',
       'Delivery ledger records every decision with signature, size, and suppression policy',
-      'CI-gated on every push: lint, format, and the offline suite across Python 3.11–3.14'
+      'CI-gated on every push: lint, format, and the offline suite across Python 3.11–3.14',
+      'Cancellable dashboard jobs, a provenance footer naming the backend that answered, and a mock-mode public demo that needs no key'
     ],
     metrics: [
       { label: 'coverage', value: '94%' },
@@ -40,12 +41,12 @@ export const projectsData: Project[] = [
     detail:
       'The companion service implements the same webhook contract as the engine independently: HMAC signature over exact payload bytes, a shared secret per source, and dedup by delivery id. Unsigned or replayed events are refused and logged, not silently dropped. Each ingested issue goes through classification before anything downstream runs, so noise never reaches a pull request. When the issue maps to owned code, the agent drafts a fix and opens it as a draft PR with a revert path behind POST /api/v1/fix-pr. A human still merges; the agent only ever proposes.',
     githubUrl: 'https://github.com/davioc/ticket-triage-agent',
-    stack: ['Python', 'FastAPI', 'GitHub API', 'Linear webhooks', 'Docker'],
+    stack: ['Python', 'FastAPI', 'GitHub API', 'Linear webhooks', 'Ollama'],
     highlights: [
       'Same webhook contract as the engine, implemented independently',
       'Classification gate: severity, affected component, and actionability before any fix work',
       'Draft fix and revert PRs: proposal-only, human merge is the last step',
-      'Structured JSON log line per request; health and readiness endpoints'
+      'Health and readiness endpoints; every refusal names its reason in the response body'
     ]
   },
   {
@@ -53,18 +54,24 @@ export const projectsData: Project[] = [
     tier: 'flagship',
     title: 'After-Action RCA Agent',
     repoLabel: 'davioc/after-action-rca',
-    status: 'developing',
+    status: 'active',
     tagline: 'A retrieval-augmented memory for past incidents.',
     summary:
-      'A C# / .NET 8 minimal-API service that ingests past postmortems, runbooks, and incident notes, embeds them, and answers incident questions with grounded, cited answers.',
+      'A C# / .NET 8 minimal-API service that ingests past postmortems, runbooks, and incident notes, embeds them, and answers incident questions with grounded, cited answers from a live deployment over a sample corpus.',
     detail:
-      'Root-cause work is only as good as the organization\u2019s memory of past incidents. This agent builds that memory: documents are chunked and embedded into a searchable index, and questions are answered with citations back to the source postmortem or runbook: grounded retrieval instead of model guesswork. Built on the Microsoft stack (Azure, .NET 8) as the C# counterpart to the Python triage services.',
+      'Root-cause work is only as good as the organization\u2019s memory of past incidents. This agent builds that memory: documents are chunked and embedded into a searchable index, and questions are answered with citations back to the source postmortem or runbook, or with an explicit no-answer when retrieval finds nothing relevant. The grounded ask service is live on Azure Container Apps over a committed sample corpus, powered by Azure OpenAI, with deterministic offline stubs keeping tests and CI hermetic; an eval harness gates CI on recall, citation, faithfulness, and refusal correctness. The service scales to zero when idle, so the first request after a quiet period takes about half a minute to wake.',
     githubUrl: 'https://github.com/davioc/after-action-rca',
-    stack: ['C#', '.NET 8', 'Minimal API', 'RAG', 'Azure', 'Embeddings'],
+    liveDemoUrl: 'https://afteraction.proudmeadow-31eb3141.eastus.azurecontainerapps.io/',
+    stack: ['C#', '.NET 8', 'Minimal API', 'RAG', 'Azure OpenAI', 'Azure Container Apps', 'xUnit'],
     highlights: [
       'Ingests postmortems, runbooks, and incident notes into an embedded index',
-      'Answers cite their sources: grounded retrieval, not model recall',
-      'The Microsoft-stack counterpart to the Python triage pair'
+      'Answers cite their sources; out-of-corpus questions get an explicit no-answer, not a guess',
+      'Eval harness gates CI on recall, citation, faithfulness, and refusal thresholds',
+      'Provider interfaces swap between deterministic offline stubs and Azure OpenAI by configuration alone'
+    ],
+    metrics: [
+      { label: 'coverage', value: '90%' },
+      { label: 'version', value: 'v1.4.0' }
     ]
   },
   {

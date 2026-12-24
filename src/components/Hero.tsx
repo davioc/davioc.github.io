@@ -27,7 +27,7 @@ export const Hero: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3">
               <span className="chip-signal">
                 <span className="w-1.5 h-1.5 rounded-full bg-signal-400 animate-pulse" aria-hidden="true" />
-                open to opportunities
+                open to escalation, implementation, and developer-support roles
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs text-zinc-400">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -72,7 +72,7 @@ export const Hero: React.FC = () => {
             </div>
 
             <p className="font-mono text-[11px] text-zinc-400 pt-1">
-              currently: after-action-rca in development · AZ-104 planned for 2027
+              currently: after-action-rca live on Azure · AZ-104 planned for 2027
             </p>
           </div>
 

@@ -151,14 +151,18 @@ export const projectsData: Project[] = [
     title: '2D Side-Scroller',
     repoLabel: 'davioc/side-scroller-game',
     status: 'prototype',
-    tagline: 'Pygame platformer: an unfinished prototype that led into Birch.',
+    tagline: 'A runnable Pygame stub: the unfinished starting point that led into Birch.',
     summary:
-      'An incomplete 2D side-scroller built with Python and Pygame while learning game-loop and collision fundamentals: deterministic tick loop, AABB collision resolution, and animation state machines. Never shipped; the work led into the Birch collaboration.',
+      'An early 2D game exercise built with Python and Pygame while learning game-loop fundamentals: a 60 FPS tick loop with variable dt, sprite blitting for background and ground, and WASD movement. Never shipped; the work led into the Birch collaboration.',
     detail:
-      'A 60 FPS update-render tick loop with variable dt handling, bounding-box collision resolution, and a state machine governing player animation and level progression.',
+      'A minimal Pygame window at 60 FPS with variable dt handling and sprite-based rendering of background and ground. No collision, no levels, and no animation state machine yet: kept public as the honest first step toward the triage work, not as a shipped game.',
     githubUrl: 'https://github.com/davioc/side-scroller-game',
     stack: ['Python', 'Pygame'],
-    highlights: ['Deterministic tick loop with variable dt', 'AABB collision resolution']
+    highlights: [
+      '60 FPS tick loop with variable dt handling',
+      'Sprite blitting for background and ground',
+      'WASD movement stub: kept as a starting point, not a shipped game'
+    ]
   }
 ];
 
